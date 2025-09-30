@@ -15,16 +15,22 @@ def main():
 
     x = SCREEN_WIDTH /2
     y = SCREEN_HEIGHT /2
-    p = Player(x, y)
 
+    updateables = pygame.sprite.Group()
+    drawables  = pygame.sprite.Group()
+
+    Player.containers = (updateables, drawables)
+    p = Player(x, y)
+    
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
         screen.fill("#000000")
-        p.update(dt)
-        p.draw(screen)
+        updateables.update(dt)
+        for drawable in drawables:
+            drawable.draw(screen)
         pygame.display.flip()
 
         #limit the framerate to 60fps
