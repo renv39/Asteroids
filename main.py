@@ -21,10 +21,13 @@ def main():
     updateables = pygame.sprite.Group()
     drawables = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     Asteroid.containers = (asteroids, updateables, drawables)
     Player.containers = (updateables, drawables)
     AsteroidField.containers = updateables
+    Shot.containers = (shots, updateables, drawables)
+
     asteroid_field = AsteroidField()
     p = Player(x, y)
 
