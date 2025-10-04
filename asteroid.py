@@ -1,3 +1,5 @@
+from constants import *
+import random
 from circleshape import *
 
 class Asteroid(CircleShape):
@@ -9,3 +11,16 @@ class Asteroid(CircleShape):
     
     def update(self, dt):
         self.position += self.velocity * dt
+
+    def split(self):
+        self.kill()
+        if self.radius <= ASTEROID_MIN_RADIUS:
+            return
+        
+        v1 = self.velocity.rotate(random.uniform(20, 50))
+        v2 = self.velocity.rotate(-random.uniform(20, 50))
+        new_radius = self.radius - ASTEROID_MIN_RADIUS
+        asteroid1 = Asteroid(self.position.x,self.position.y, new_radius)
+        asteroid1.velocity = v1 * 1.2
+        asteroid2 = Asteroid(self.position.x,self.position.y, new_radius)
+        asteroid2.velocity = v2 * 1.2

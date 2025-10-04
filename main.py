@@ -45,7 +45,7 @@ def main():
             for shot in shots:
                 if shot.isColliding(asteroid):
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
             
         screen.fill("#000000")
         for drawable in drawables:
